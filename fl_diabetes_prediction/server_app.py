@@ -37,7 +37,7 @@ def server_fn(context: Context) -> ServerAppComponents:
     # Always use RDS job output directory
     output_dir = os.getenv("OUTPUT_DIR")
     if output_dir is None:
-        output_dir = Path.home() / ".syftbox/rds/"
+        output_dir = Path(__file__).parent.parent / "outputs"
         output_dir.mkdir(parents=True, exist_ok=True)
     save_path = Path(output_dir) / "weights"
 
